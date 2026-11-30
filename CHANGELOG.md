@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-11-30
+
 ### Added
 
 - First version of the Doctolib integration, created from the Gladys JavaScript template.
@@ -33,4 +35,5 @@ the notes of the version's GitHub Release.
 
 - The export link is a `secret` field, refused over plain `http://`, and never written to the logs nor to the error messages.
 
-[Unreleased]: https://github.com/prohand/gladys-doctolib-rappels-de-rendez-vous/commits/main
+[Unreleased]: https://github.com/prohand/gladys-doctolib-rappels-de-rendez-vous/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/prohand/gladys-doctolib-rappels-de-rendez-vous/releases/tag/v1.1.0
