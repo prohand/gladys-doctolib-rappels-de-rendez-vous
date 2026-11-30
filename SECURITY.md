@@ -24,7 +24,12 @@ once users can update.
 
 ## Scope
 
-In scope: the code of this repository and the Docker image it publishes.
+In scope: the code of this repository and the Docker image it publishes — in
+particular anything that could expose a user's Doctolib calendar export link
+(it carries a private token giving access to their medical appointments) or
+their appointments to another Gladys user.
+
+Never paste a real export link in a report: replace its token with `xxx`.
 
 Out of scope: Gladys Assistant itself (report to
 [GladysAssistant/Gladys](https://github.com/GladysAssistant/Gladys/security)) and

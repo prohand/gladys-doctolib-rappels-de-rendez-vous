@@ -2,7 +2,7 @@
   "name": "gladys-doctolib-rappels-de-rendez-vous",
   "version": "1.0.0",
   "private": true,
-  "description": "Official starter template to build an external integration for Gladys Assistant with the JavaScript SDK.",
+  "description": "Doctolib medical appointments in the Gladys Assistant calendar, from the calendar export link of the account.",
   "type": "module",
   "main": "index.js",
   "scripts": {

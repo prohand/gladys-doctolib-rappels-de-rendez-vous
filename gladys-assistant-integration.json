@@ -1,179 +1,137 @@
 {
   "manifest_version": 1,
-  "type": "device",
+  "type": "calendar",
   "name": "Doctolib",
   "description": {
-    "en": "Rendez-vous médicaux via l'export calendrier du compte",
-    "fr": "Intégration Doctolib (rappels de rendez-vous) pour Gladys Assistant.",
-    "de": "Doctolib (rappels de rendez-vous)-Integration für Gladys Assistant.",
-    "es": "Integración de Doctolib (rappels de rendez-vous) para Gladys Assistant."
+    "en": "Your Doctolib medical appointments in the Gladys calendar, from your calendar export link.",
+    "fr": "Vos rendez-vous médicaux Doctolib dans le calendrier de Gladys, via le lien d'export d'agenda.",
+    "de": "Ihre Doctolib-Arzttermine im Gladys-Kalender, über den Kalender-Exportlink Ihres Kontos.",
+    "es": "Sus citas médicas de Doctolib en el calendario de Gladys, con el enlace de exportación."
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/prohand/gladys-doctolib-rappels-de-rendez-vous:1.0.0",
-  "gladys_version": ">=5.1.0",
+  "gladys_version": ">=5.3.0",
   "cover_image": "https://raw.githubusercontent.com/prohand/gladys-doctolib-rappels-de-rendez-vous/main/cover.png",
   "categories": ["services"],
-  "transports": ["local", "cloud"],
+  "keywords": [
+    "doctolib",
+    "rendez-vous",
+    "médecin",
+    "appointment",
+    "doctor",
+    "arzttermin",
+    "cita médica"
+  ],
+  "countries": ["FR", "DE", "IT", "NL"],
+  "transports": ["cloud"],
   "config_schema": [
+    {
+      "key": "sync_interval",
+      "type": "number",
+      "label": {
+        "en": "Sync interval (minutes)",
+        "fr": "Intervalle de synchronisation (minutes)",
+        "de": "Synchronisierungsintervall (Minuten)",
+        "es": "Intervalo de sincronización (minutos)"
+      },
+      "description": {
+        "en": "How often every enabled user's Doctolib calendar is downloaded again.",
+        "fr": "Fréquence de téléchargement de l'agenda Doctolib de chaque utilisateur activé.",
+        "de": "Wie oft der Doctolib-Kalender jedes aktivierten Benutzers neu geladen wird.",
+        "es": "Frecuencia con la que se vuelve a descargar el calendario de Doctolib de cada usuario."
+      },
+      "required": false,
+      "default": 60,
+      "min": 15,
+      "max": 1440
+    }
+  ],
+  "account_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
+      "label": {
+        "en": "Your Doctolib appointments",
+        "fr": "Vos rendez-vous Doctolib",
+        "de": "Ihre Doctolib-Termine",
+        "es": "Sus citas de Doctolib"
+      },
       "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+        "en": "Copy the calendar export link (iCal, .ics or webcal://) of your Doctolib account and paste it below. The link is private: it gives access to your appointments, keep it to yourself. Your calendar stays private in Gladys until you share it.",
+        "fr": "Copiez le lien d'export d'agenda (iCal, .ics ou webcal://) de votre compte Doctolib et collez-le ci-dessous. Ce lien est privé : il donne accès à vos rendez-vous, ne le partagez pas. Votre calendrier reste privé dans Gladys tant que vous ne le partagez pas.",
+        "de": "Kopieren Sie den Kalender-Exportlink (iCal, .ics oder webcal://) Ihres Doctolib-Kontos und fügen Sie ihn unten ein. Der Link ist privat: Er gibt Zugriff auf Ihre Termine, geben Sie ihn nicht weiter. Ihr Kalender bleibt in Gladys privat, bis Sie ihn teilen.",
+        "es": "Copie el enlace de exportación del calendario (iCal, .ics o webcal://) de su cuenta de Doctolib y péguelo abajo. El enlace es privado: da acceso a sus citas, no lo comparta. Su calendario sigue siendo privado en Gladys hasta que lo comparta."
       },
       "links": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "url": "https://www.doctolib.fr/",
+          "label": {
+            "en": "Doctolib",
+            "fr": "Doctolib",
+            "de": "Doctolib",
+            "es": "Doctolib"
+          }
         }
       ]
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "key": "ics_url",
+      "type": "secret",
+      "label": {
+        "en": "Calendar export link",
+        "fr": "Lien d'export de l'agenda",
+        "de": "Kalender-Exportlink",
+        "es": "Enlace de exportación del calendario"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
-    },
-    {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
       "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+        "en": "https:// or webcal:// address of the .ics file of your appointments.",
+        "fr": "Adresse https:// ou webcal:// du fichier .ics de vos rendez-vous.",
+        "de": "https://- oder webcal://-Adresse der .ics-Datei Ihrer Termine.",
+        "es": "Dirección https:// o webcal:// del archivo .ics de sus citas."
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
+      "placeholder": {
+        "en": "https://…/….ics",
+        "fr": "https://…/….ics",
+        "de": "https://…/….ics",
+        "es": "https://…/….ics"
+      },
+      "required": true
     },
     {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
-      "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
-    },
-    {
-      "key": "poll_frequency",
-      "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "key": "calendar_name",
+      "type": "string",
+      "label": {
+        "en": "Calendar name",
+        "fr": "Nom du calendrier",
+        "de": "Kalendername",
+        "es": "Nombre del calendario"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "Name of the calendar created in Gladys.",
+        "fr": "Nom du calendrier créé dans Gladys.",
+        "de": "Name des in Gladys erstellten Kalenders.",
+        "es": "Nombre del calendario creado en Gladys."
+      },
+      "placeholder": {
+        "en": "Doctolib",
+        "fr": "Doctolib",
+        "de": "Doctolib",
+        "es": "Doctolib"
       },
       "required": false,
-      "default": 300,
-      "min": 60,
-      "max": 3600
+      "default": "Doctolib"
     }
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
-      "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
-    }
-  ],
-  "scene_triggers": [
-    {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
-      "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+      "key": "sync_now",
+      "label": {
+        "en": "Sync now",
+        "fr": "Synchroniser maintenant",
+        "de": "Jetzt synchronisieren",
+        "es": "Sincronizar ahora"
       },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
-        },
-        {
-          "key": "target",
-          "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
-          "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
-          ]
-        }
-      ],
-      "variables": [
-        {
-          "key": "target",
-          "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
-        }
-      ]
-    }
-  ],
-  "scene_actions": [
-    {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
-      },
-      "timeout_seconds": 15,
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ],
-      "outputs": [
-        {
-          "key": "signalled",
-          "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
-        }
-      ]
-    }
-  ],
-  "widgets": [
-    {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
-      },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "timeout_seconds": 120
     }
   ]
 }
