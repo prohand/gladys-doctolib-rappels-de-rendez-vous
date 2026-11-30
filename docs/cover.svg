@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="534" viewBox="0 0 800 534">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b4f8a"/>
+      <stop offset="1" stop-color="#107aca"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="534" fill="url(#bg)"/>
+  <circle cx="690" cy="70" r="150" fill="#ffffff" opacity="0.06"/>
+  <circle cx="90" cy="500" r="120" fill="#ffffff" opacity="0.05"/>
+
+  <!-- Calendar page -->
+  <g transform="translate(80 120)">
+    <rect x="0" y="16" width="250" height="250" rx="28" fill="#ffffff"/>
+    <path d="M0 44 a28 28 0 0 1 28 -28 h194 a28 28 0 0 1 28 28 v40 h-250 z" fill="#0b2a4a"/>
+    <rect x="52" y="0" width="22" height="52" rx="11" fill="#d9e9f7"/>
+    <rect x="176" y="0" width="22" height="52" rx="11" fill="#d9e9f7"/>
+    <!-- Day grid -->
+    <g fill="#d9e9f7">
+      <rect x="30" y="108" width="36" height="28" rx="6"/>
+      <rect x="82" y="108" width="36" height="28" rx="6"/>
+      <rect x="134" y="108" width="36" height="28" rx="6"/>
+      <rect x="186" y="108" width="36" height="28" rx="6"/>
+      <rect x="30" y="152" width="36" height="28" rx="6"/>
+      <rect x="30" y="196" width="36" height="28" rx="6"/>
+      <rect x="82" y="196" width="36" height="28" rx="6"/>
+      <rect x="186" y="152" width="36" height="28" rx="6"/>
+      <rect x="186" y="196" width="36" height="28" rx="6"/>
+    </g>
+    <!-- Appointment: a medical cross on the highlighted days -->
+    <rect x="82" y="152" width="88" height="72" rx="10" fill="#107aca"/>
+    <path d="M118 164 h16 v16 h16 v16 h-16 v16 h-16 v-16 h-16 v-16 h16 z" fill="#ffffff"/>
+    <!-- Reminder bell -->
+    <g transform="translate(210 210)">
+      <circle cx="0" cy="0" r="44" fill="#ffb020"/>
+      <path d="M-18 14 v-14 a18 18 0 0 1 36 0 v14 l6 6 h-48 z" fill="#ffffff"/>
+      <circle cx="0" cy="25" r="6" fill="#ffffff"/>
+    </g>
+  </g>
+
+  <text x="380" y="250" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="78" font-weight="bold" fill="#ffffff">Doctolib</text>
+  <text x="383" y="304" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="27" fill="#d9e9f7">Rappels de rendez-vous</text>
+  <text x="383" y="340" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="21" fill="#a9cdee">Appointment reminders · Gladys</text>
+</svg>
